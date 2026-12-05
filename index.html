@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Javohir Doliyev — Python Botlar, Saytlar, 1C & Soliq Mutaxassisi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .neon-ring {
+            box-shadow: 0 0 55px rgba(99, 102, 241, 0.45), 0 0 110px rgba(56, 189, 248, 0.2);
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float { animation: floatSlow 4s ease-in-out infinite; }
+        .animate-float-delayed { animation: floatSlow 4.5s ease-in-out 1.5s infinite; }
+        .cursor-blink { animation: blink 1s step-end infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#090D16] dark:text-slate-100 transition-colors duration-300 selection:bg-indigo-500 selection:text-white">
+
+    <!-- Orqa fon yorug'lik effektlari -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none -z-10">
+        <div class="absolute -top-40 -left-40 w-[500px] h-[500px] bg-purple-600/20 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/4 -right-32 w-[450px] h-[450px] bg-cyan-500/15 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-1/3 w-[450px] h-[450px] bg-emerald-500/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Yuqori menyu -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-[#090D16]/85 border-b border-slate-200 dark:border-white/10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#home" class="text-xl font-extrabold tracking-tight gradient-text">Javohir.uz</a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#home" class="hover:text-indigo-500 dark:hover:text-white transition">Bosh sahifa</a>
+                <a href="#pillars" class="hover:text-indigo-500 dark:hover:text-white transition">Yo'nalishlar</a>
+                <a href="#engine" class="hover:text-indigo-500 dark:hover:text-white transition">1C & Soliq Tizimi</a>
+                <a href="#projects" class="hover:text-indigo-500 dark:hover:text-white transition">Loyihalar (9)</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <button id="themeToggle" aria-label="Rejimni o'zgartirish" class="w-10 h-10 rounded-xl bg-slate-200/70 dark:bg-white/5 border border-slate-300 dark:border-white/10 flex items-center justify-center text-slate-700 dark:text-amber-400 hover:scale-105 transition">
+                    <i class="fa-solid fa-sun hidden dark:inline"></i>
+                    <i class="fa-solid fa-moon dark:hidden text-indigo-600"></i>
+                </button>
+                <a href="#contact" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition">
+                    <i class="fa-brands fa-telegram"></i> Aloqa
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. ASOSIY EKRAN (HERO) -->
+    <section id="home" class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-14 md:pt-16 md:pb-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+            <!-- Chap ustun -->
+            <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-600 dark:text-indigo-400 text-xs font-bold tracking-wider uppercase">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    Full-Stack Avtomatlashtirish & Moliya
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                    <span class="gradient-text">Javohir Doliyev</span>
+                </h1>
+
+                <!-- Jonli yoziluvchi mutaxassislik -->
+                <div class="h-8 flex items-center justify-center lg:justify-start">
+                    <p class="text-lg sm:text-xl font-mono font-semibold text-cyan-600 dark:text-cyan-400">
+                        <span id="typewriter"></span><span class="cursor-blink">|</span>
+                    </p>
+                </div>
+
+                <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                    <strong class="text-slate-800 dark:text-slate-200">Python botlar va web-saytlar</strong> yaratishni chuqur <strong class="text-slate-800 dark:text-slate-200">1C:Enterprise 8.3 avtomatikasi</strong> hamda <strong class="text-slate-800 dark:text-slate-200">soliq hisobotlari</strong> tizimi bilan birlashtiraman.
+                </p>
+
+                <!-- 3 ta asosiy kompetensiya tegi -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
+                    <span class="px-3.5 py-1.5 rounded-xl bg-sky-500/10 border border-sky-500/25 text-sky-600 dark:text-sky-400 text-xs sm:text-sm font-bold">
+                        <i class="fa-brands fa-python mr-1"></i> Python Botlar & Saytlar
+                    </span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm font-bold">
+                        <i class="fa-solid fa-database mr-1"></i> 1C 8.3 Murakkab Avtomatika
+                    </span>
+                    <span class="px-3.5 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-rose-600 dark:text-rose-400 text-xs sm:text-sm font-bold">
+                        <i class="fa-solid fa-file-shield mr-1"></i> Soliq Hisobotlari (My.soliq.uz)
+                    </span>
+                </div>
+
+                <!-- Asosiy tugmalar -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-3">
+                    <a href="#projects" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold shadow-lg shadow-indigo-500/25 flex items-center gap-2 transition transform hover:-translate-y-0.5">
+                        <i class="fa-solid fa-grid-2"></i> 9 ta Loyihani ko'rish
+                    </a>
+                    <a href="#engine" class="px-6 py-3.5 rounded-xl bg-white dark:bg-white/5 hover:bg-slate-100 dark:hover:bg-white/10 border border-slate-300 dark:border-white/15 font-semibold flex items-center gap-2 transition">
+                        <i class="fa-solid fa-play text-emerald-400"></i> 1C & Soliq Simulyatori
+                    </a>
+                </div>
+            </div>
+
+            <!-- O'ng ustun: Profil rasmi -->
+            <div class="lg:col-span-5 flex justify-center relative">
+                <div class="relative w-64 h-64 sm:w-80 sm:h-80">
+                    <div class="w-full h-full rounded-full p-1.5 bg-gradient-to-tr from-purple-500 via-indigo-500 to-cyan-400 neon-ring overflow-hidden">
+                        <img
+                            src="photo_2026-12-05_21-06-01.jpg"
+                            onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22><rect width=%22200%22 height=%22200%22 fill=%22%2313192B%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22bold%22 font-size=%2264%22 fill=%22%2338bdf8%22>JD</text></svg>';"
+                            alt=""
+                            class="w-full h-full object-cover object-top rounded-full bg-[#13192B]"
+                        >
+                    </div>
+
+                    <!-- 1-suzuvchi nishon -->
+                    <div class="animate-float absolute -left-4 sm:-left-12 top-7 px-4 py-2.5 rounded-2xl bg-white/95 dark:bg-[#13192B]/95 backdrop-blur-md border border-slate-200 dark:border-white/15 shadow-xl flex items-center gap-2.5 z-10">
+                        <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center">
+                            <i class="fa-solid fa-globe"></i>
+                        </span>
+                        <span class="text-xs sm:text-sm font-bold">Python Botlar & Saytlar</span>
+                    </div>
+
+                    <!-- 2-suzuvchi nishon -->
+                    <div class="animate-float-delayed absolute -right-4 sm:-right-10 bottom-7 px-4 py-2.5 rounded-2xl bg-white/95 dark:bg-[#13192B]/95 backdrop-blur-md border border-slate-200 dark:border-white/15 shadow-xl flex items-center gap-2.5 z-10">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                            <i class="fa-solid fa-landmark"></i>
+                        </span>
+                        <span class="text-xs sm:text-sm font-bold">1C 8.3 & Soliq Otchyot</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. YANGI BO'LIM: 3 TA KUCHLI YO'NALISH (DARHOL KO'RINADIGAN KARTALAR) -->
+    <section id="pillars" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 border-t border-slate-200 dark:border-white/10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Ustun 1: Python Botlar va Saytlar -->
+            <div class="p-6 rounded-2xl bg-gradient-to-b from-sky-500/10 to-transparent border border-sky-500/25">
+                <div class="w-11 h-11 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <h3 class="text-lg font-extrabold mb-2">Python Botlar & Web Saytlar</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                    Murakkab admin panelli savdo botlari, media yuklovchi API botlar, CRM integratsiyalar hamda tezkor shaxsiy va korporativ web-saytlar.
+                </p>
+                <div class="text-xs font-mono text-sky-400">Python • Docker • HTML/Tailwind • API</div>
+            </div>
+
+            <!-- Ustun 2: Murakkab 1C Avtomatikasi -->
+            <div class="p-6 rounded-2xl bg-gradient-to-b from-emerald-500/10 to-transparent border border-emerald-500/25">
+                <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-gears"></i>
+                </div>
+                <h3 class="text-lg font-extrabold mb-2">1C 8.3 Murakkab Avtomatika</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                    Ko'p yillik akt-sverka tafovutlarini topish, bank ko'chirmalaridan avto-provodka (5110/6010/4010) yasash, Didox XML va EAN-13 ombor tizimlari.
+                </p>
+                <div class="text-xs font-mono text-emerald-400">1C 8.3 • Pandas • LXML • Bank-Klient</div>
+            </div>
+
+            <!-- Ustun 3: Soliq Hisobotlari -->
+            <div class="p-6 rounded-2xl bg-gradient-to-b from-rose-500/10 to-transparent border border-rose-500/25">
+                <div class="w-11 h-11 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-xl mb-4">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                </div>
+                <h3 class="text-lg font-extrabold mb-2">Soliq Hisobotlari & Tahlil</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                    My.soliq.uz orqali QQS (NDS), foyda solig'i, aylanma soliq, JSHDS/INPS hisobotlarini topshirish va kameral nazorat xatoliklarini bartaraf etish.
+                </p>
+                <div class="text-xs font-mono text-rose-400">My.soliq.uz • Didox EHF • QQS & Foyda</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. INTERAKTIV 1C & SOLIQ SIMULYATORI -->
+    <section id="engine" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-200 dark:border-white/10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-5 space-y-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Jonli Namoyish</span>
+                <h2 class="text-3xl font-extrabold tracking-tight">Murakkab 1C & Soliq <span class="gradient-text">Avtomatikasi</span></h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base leading-relaxed">
+                    O'ng tomondagi terminalda <strong>«▶ Ishga tushirish»</strong> tugmasini bosing — Python skripti 1C 8.3 bazasi, Didox EHF va My.soliq.uz ma'lumotlarini qanday qilib soniyalar ichida solishtirishini jonli ko'rasiz.
+                </p>
+                <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300">
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> 2021–2026 yillar kesimida kontragentlar akt-sverkasi</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> QQS va aylanma soliq hisobotlarini avtomatik tekshirish</li>
+                    <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Telegram bot orqali rahbariyatga kunlik balans hisoboti</li>
+                </ul>
+            </div>
+
+            <div class="lg:col-span-7">
+                <div class="rounded-2xl bg-[#0D1322] border border-white/15 shadow-2xl overflow-hidden">
+                    <div class="flex items-center justify-between px-4 py-3 bg-[#151E36] border-b border-white/10">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                            <span class="ml-2 text-xs font-mono text-slate-400">1c_soliq_reconcile.py</span>
+                        </div>
+                        <button onclick="runSimulation()" id="runBtn" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+                            <i class="fa-solid fa-play"></i> Ishga tushirish
+                        </button>
+                    </div>
+
+                    <div class="p-5 font-mono text-xs sm:text-sm leading-relaxed text-slate-300 overflow-x-auto">
+<pre><span class="text-purple-400">async def</span> <span class="text-sky-400">auto_audit_system</span>():
+    <span class="text-slate-400"># 1C 8.3, Didox EHF va My.soliq.uz o'rtasida chuqur tahlil</span>
+    ehf_data = <span class="text-purple-400">await</span> DidoxAPI.fetch_invoices(years=[<span class="text-amber-300">2024</span>, <span class="text-amber-300">2025</span>, <span class="text-amber-300">2026</span>])
+    base_1c = Enterprise1C.parse_akt_sverka(inn_group=<span class="text-emerald-400">"ALL"</span>)
+    tax_report = MySoliq.check_vat_and_turnover(ehf_data, base_1c)
+    <span class="text-purple-400">return</span> TelegramBot.send_summary(tax_report)</pre>
+
+                        <!-- Jonli natija ekrani -->
+                        <div id="simOutput" class="mt-4 pt-4 border-t border-white/10 text-xs space-y-1.5 text-emerald-400 hidden"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. LOYIHALAR BO'LIMI (9 TA LOYIHA) -->
+    <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-200 dark:border-white/10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <h2 class="text-3xl font-extrabold tracking-tight">Bajarilgan <span class="gradient-text">Loyihalar (9)</span></h2>
+                <p class="text-slate-500 dark:text-slate-400 mt-2">Batafsil texnik imkoniyatlarni ko'rish uchun loyiha ustiga bosing</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+                <button onclick="filterProjects('all', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white transition">Barchasi (9)</button>
+                <button onclick="filterProjects('bot', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-200 dark:bg-white/5 text-slate-700 dark:text-slate-300 hover:bg-indigo-500/20 transition">Botlar & Saytlar (4)</button>
+                <button onclick="filterProjects('1c', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-200 dark:bg-white/5 text-slate-700 dark:text-slate-300 hover:bg-indigo-500/20 transition">1C Avtomatika (3)</button>
+                <button onclick="filterProjects('soliq', this)" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-200 dark:bg-white/5 text-slate-700 dark:text-slate-300 hover:bg-indigo-500/20 transition">Soliq Hisobotlari (2)</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- 1. Online Do'kon Bot -->
+            <div onclick="openModal(0)" class="project-card cursor-pointer group p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 hover:border-sky-500/60 hover:-translate-y-1 transition duration-300 flex flex-col justify-between" data-category="bot">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-400 text-xs font-bold">Telegram Bot</span>
+                        <span class="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">24/7 Savdo</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 group-hover:text-sky-400 transition">Modulli Online Do'kon Boti</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
+                        Savatcha, promokodlar, ombor qoldig'i nazorati, to'lov cheklarini tekshirish va kengaytirilgan admin panelga ega savdo boti.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/10 text-xs">
+                    <span class="text-slate-500 font-mono">Python • SQLite</span>
+                    <span class="text-sky-400 font-semibold group-hover:translate-x-1 transition">Batafsil →</span>
+                </div>
+            </div>
+
+            <!-- 2. Murakkab 1C & Didox -->
+            <div onclick="openModal(1)" class="project-card cursor-pointer group p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 hover:border-emerald-500/60 hover:-translate-y-1 transition duration-300 flex flex-col justify-between" data-category="1c">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 text-xs font-bold">1C 8.3 & XML</span>
+                        <span class="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">-95% Vaqt</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 group-hover:text-emerald-400 transition">1C 8.3 & Didox Chuqur Sverka</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
+                        Ko'p yillik Didox EHF reestrlari va 1C akt-sverkalarini INN, shartnoma va sana kesimida avtomatik solishtiruvchi murakkab tizim.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/10 text-xs">
+                    <span class="text-slate-500 font-mono">1C 8.3 • Pandas</span>
+                    <span class="text-emerald-400 font-semibold group-hover:translate-x-1 transition">Batafsil →</span>
+                </div>
+            </div>
+
+            <!-- 3. Soliq Hisobotlari (QQS, Foyda, Aylanma) -->
+            <div onclick="openModal(2)" class="project-card cursor-pointer group p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 hover:border-rose-500/60 hover:-translate-y-1 transition duration-300 flex flex-col justify-between" data-category="soliq">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-400 text-xs font-bold">My.soliq.uz</span>
+                        <span class="text-[11px] font-mono text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded">0 Xatolik</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 group-hover:text-rose-400 transition">QQS, Foyda & Aylanma Soliq Hisoboti</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
+                        Oylik va choraklik soliq hisobotlarini shakllantirish, shaxsiy hisobvaraqlar qoldig'ini tekshirish va kameral nazorat tahlili.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/10 text-xs">
+                    <span class="text-slate-500 font-mono">E-Hisobot • Soliq</span>
+                    <span class="text-rose-400 font-semibold group-hover:translate-x-1 transition">Batafsil →</span>
+                </div>
+            </div>
+
+            <!-- 4. Tez Media Yuklovchi Bot -->
+            <div onclick="openModal(3)" class="project-card cursor-pointer group p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 hover:border-purple-500/60 hover:-translate-y-1 transition duration-300 flex flex-col justify-between" data-category="bot">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-purple-500/10 text-purple-400 text-xs font-bold">Media & Shazam</span>
+                        <span class="text-[11px] font-mono text-purple-400 bg-purple-500/10 px-2 py-0.5 rounded">Docker</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 group-hover:text-purple-400 transition">Tez Media Yuklovchi Bot</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
+                        YouTube, Instagram, SoundCloud va Shazam orqali musiqa hamda videolarni yuqori sifatda tezkor yuklab beruvchi bot.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/10 text-xs">
+                    <span class="text-slate-500 font-mono">Python • REST API</span>
+                    <span class="text-purple-400 font-semibold group-hover:translate-x-1 transition">Batafsil →</span>
+                </div>
+            </div>
+
+            <!-- 5. Bank-Klient & 1C Avto-Provodka -->
+            <div onclick="openModal(4)" class="project-card cursor-pointer group p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 hover:border-emerald-500/60 hover:-translate-y-1 transition duration-300 flex flex-col justify-between" data-category="1c">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 text-xs font-bold">1C Bank-Klient</span>
+                        <span class="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">Avto-Schyot</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 group-hover:text-emerald-400 transition">Bank Ko'chirmalari & Provodka Generator</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
+                        Bank ko'chirmalarini tozalab, kontragent INNsi va to'lov maqsadi bo'yicha 5110, 6010, 4010 schyotlariga avtomatik ajratuvchi tizim.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/10 text-xs">
+                    <span class="text-slate-500 font-mono">1C 8.3 • OpenPyXL</span>
+                    <span class="text-emerald-400 font-semibold group-hover:translate-x-1 transition">Batafsil →</span>
+                </div>
+            </div>
+
+            <!-- 6. Portfolio va Biznes Web Saytlar -->
+            <div onclick="openModal(5)" class="project-card cursor-pointer group p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 hover:border-indigo-500/60 hover:-translate-y-1 transition duration-300 flex flex-col justify-between" data-category="bot">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-400 text-xs font-bold">Web Saytlar</span>
+                        <span class="text-[11px] font-mono text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded">Responsive</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 group-hover:text-indigo-400 transition">Shaxsiy & Korporativ Web-Saytlar</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
+                        Telegram botlar bilan bog'langan tezkor landing sahifalar, shaxsiy brend portfoliolari va mobil qurilmalarga moslashuvchan web-saytlar.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/10 text-xs">
+                    <span class="text-slate-500 font-mono">HTML • Tailwind • JS</span>
+                    <span class="text-indigo-400 font-semibold group-hover:translate-x-1 transition">Batafsil →</span>
+                </div>
+            </div>
+
+            <!-- 7. Ish haqi, JSHDS va Ijtimoiy Soliq Reestri -->
+            <div onclick="openModal(6)" class="project-card cursor-pointer group p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 hover:border-rose-500/60 hover:-translate-y-1 transition duration-300 flex flex-col justify-between" data-category="soliq">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-400 text-xs font-bold">Soliq & Kadr</span>
+                        <span class="text-[11px] font-mono text-rose-400 bg-rose-500/10 px-2 py-0.5 rounded">JSHDS / INPS</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 group-hover:text-rose-400 transition">Ish Haqi & Daromad Solig'i Hisobotlari</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
+                        Xodimlar ish haqi tabeli, JSHDS (12%), INPS va ijtimoiy soliq hisobotlarini 1C bazasi bilan sinxron holatda tayyorlash va topshirish.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/10 text-xs">
+                    <span class="text-slate-500 font-mono">1C ZUP • My.soliq.uz</span>
+                    <span class="text-rose-400 font-semibold group-hover:translate-x-1 transition">Batafsil →</span>
+                </div>
+            </div>
+
+            <!-- 8. 1C Ombor va EAN-13 Shtrix-kod -->
+            <div onclick="openModal(7)" class="project-card cursor-pointer group p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 hover:border-amber-500/60 hover:-translate-y-1 transition duration-300 flex flex-col justify-between" data-category="1c">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-400 text-xs font-bold">1C Ombor</span>
+                        <span class="text-[11px] font-mono text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">EAN-13</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 group-hover:text-amber-400 transition">Nomenklatura & EAN-13 Generator</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
+                        1C ombor bazasi va marketpleyslar uchun avtomatik EAN-13 shtrix-kodlar yaratish, partiyaviy qoldiq va tannarx nazorati tizimi.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/10 text-xs">
+                    <span class="text-slate-500 font-mono">1C • Python Barcode</span>
+                    <span class="text-amber-400 font-semibold group-hover:translate-x-1 transition">Batafsil →</span>
+                </div>
+            </div>
+
+            <!-- 9. Qarzdorlik va Akt-Sverka Telegram Boti -->
+            <div onclick="openModal(8)" class="project-card cursor-pointer group p-6 rounded-2xl bg-white dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 hover:border-cyan-500/60 hover:-translate-y-1 transition duration-300 flex flex-col justify-between" data-category="bot">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 text-xs font-bold">1C + Telegram Bot</span>
+                        <span class="text-[11px] font-mono text-cyan-400 bg-cyan-500/10 px-2 py-0.5 rounded">Auto-CRM</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 group-hover:text-cyan-400 transition">Debitor Qarzdorlik & Sverka Boti</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-4">
+                        1C bazasidagi qarzdor mijozlarga oylik akt-sverka va to'lov eslatmalarini Telegram orqali avtomatik yuboruvchi biznes bot.
+                    </p>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/10 text-xs">
+                    <span class="text-slate-500 font-mono">Python • 1C Export</span>
+                    <span class="text-cyan-400 font-semibold group-hover:translate-x-1 transition">Batafsil →</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. BOG'LANISH BO'LIMI -->
+    <section id="contact" class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+        <div class="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-indigo-900/40 via-slate-900 to-purple-900/40 border border-indigo-500/25 text-center text-white">
+            <h2 class="text-3xl font-extrabold mb-3">Loyiha yoki hamkorlik bormi?</h2>
+            <p class="text-slate-300 max-w-lg mx-auto mb-8">
+                Python botlar, web-saytlar, 1C tizimini avtomatlashtirish yoki soliq hisobotlari bo'yicha fikr almashish uchun Telegram orqali yozishingiz mumkin.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="https://t.me/@javohir_doliyev" target="_blank" class="px-7 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold flex items-center gap-2 transition shadow-lg shadow-sky-500/20">
+                    <i class="fa-brands fa-telegram text-lg"></i> Telegramda yozish
+                </a>
+                <a href="https://github.com/javohirjonuz" target="_blank" class="px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 font-semibold flex items-center gap-2 transition">
+                    <i class="fa-brands fa-github text-lg"></i> GitHub profil
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 text-center text-xs text-slate-500 border-t border-slate-200 dark:border-white/10">
+        © 2026 Javohir Doliyev • Python Botlar, Web Saytlar, 1C 8.3 & Soliq Tizimlari
+    </footer>
+
+    <!-- LOYIHA BATAFSIL OYNASI (MODAL) -->
+    <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" onclick="closeModalOnBackdrop(event)">
+        <div class="max-w-lg w-full rounded-3xl bg-white dark:bg-[#13192B] border border-slate-200 dark:border-white/15 p-6 sm:p-8 shadow-2xl relative">
+            <button onclick="closeModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 dark:bg-white/10 flex items-center justify-center text-slate-500 hover:text-white transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="modalBadge" class="px-3 py-1 rounded-lg bg-indigo-500/15 text-indigo-400 text-xs font-bold"></span>
+            <h3 id="modalTitle" class="text-2xl font-extrabold mt-3 mb-3"></h3>
+            <p id="modalDesc" class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-5"></p>
+            <div class="p-4 rounded-2xl bg-slate-100 dark:bg-white/5 mb-6">
+                <div class="text-xs font-bold uppercase text-slate-400 mb-2">Asosiy texnik imkoniyatlari:</div>
+                <ul id="modalFeatures" class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300 list-disc list-inside"></ul>
+            </div>
+            <a href="https://t.me/@javohir_doliyev" target="_blank" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold flex items-center justify-center gap-2 transition">
+                <i class="fa-brands fa-telegram"></i> Shu loyiha bo'yicha bog'lanish
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Tun / Kun rejimi
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+        });
+
+        // Jonli yoziluvchi matn
+        const roles = [
+            "Python Botlar & Web Saytlar Dasturchisi",
+            "1C:Enterprise 8.3 Murakkab Avtomatizatori",
+            "Soliq Hisobotlari & Buxgalteriya Eksperti"
+        ];
+        let roleIndex = 0, charIndex = 0, isDeleting = false;
+        const typeEl = document.getElementById('typewriter');
+
+        function typeEffect() {
+            const current = roles[roleIndex];
+            typeEl.textContent = isDeleting
+                ? current.substring(0, charIndex--)
+                : current.substring(0, charIndex++);
+
+            if (!isDeleting && charIndex === current.length + 1) {
+                isDeleting = true;
+                setTimeout(typeEffect, 1700);
+                return;
+            }
+            if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+            }
+            setTimeout(typeEffect, isDeleting ? 35 : 75);
+        }
+        typeEffect();
+
+        // Jonli 1C & Soliq Simulyatori
+        function runSimulation() {
+            const out = document.getElementById('simOutput');
+            const btn = document.getElementById('runBtn');
+            out.classList.remove('hidden');
+            out.innerHTML = '<div class="text-amber-400 animate-pulse">⏳ Tizim ishga tushmoqda...</div>';
+            btn.disabled = true;
+
+            const logs = [
+                '<span class="text-sky-400">[1/4]</span> 1C:Enterprise 8.3 bazasi ulandi (1,240 ta kontragent)...',
+                '<span class="text-sky-400">[2/4]</span> Didox EHF reestri yuklandi va XML hujjatlar tekshirildi...',
+                '<span class="text-sky-400">[3/4]</span> My.soliq.uz QQS va aylanma soliq qoldiqlari solishtirildi...',
+                '<span class="text-emerald-400 font-bold">[TAYYOR] Tafovutlar: 0 so\'m! Hisobot Telegramga yuborildi.</span>'
+            ];
+
+            let i = 0;
+            out.innerHTML = '';
+            const interval = setInterval(() => {
+                if (i < logs.length) {
+                    const line = document.createElement('div');
+                    line.innerHTML = logs[i];
+                    out.appendChild(line);
+                    i++;
+                } else {
+                    clearInterval(interval);
+                    btn.disabled = false;
+                }
+            }, 650);
+        }
+
+        // Loyihalarni filtrlash
+        function filterProjects(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('bg-indigo-600', 'text-white');
+                b.classList.add('bg-slate-200', 'dark:bg-white/5', 'text-slate-700', 'dark:text-slate-300');
+            });
+            btn.classList.remove('bg-slate-200', 'dark:bg-white/5', 'text-slate-700', 'dark:text-slate-300');
+            btn.classList.add('bg-indigo-600', 'text-white');
+
+            document.querySelectorAll('.project-card').forEach(card => {
+                card.style.display = (category === 'all' || card.dataset.category === category) ? 'flex' : 'none';
+            });
+        }
+
+        // 9 ta loyiha ma'lumotlari
+        const projectsData = [
+            {
+                badge: "Python Bot • E-Commerce",
+                title: "Modulli Online Do'kon Telegram Boti",
+                desc: "Mijozlar Telegramdan chiqmasdan mahsulot tanlashi, savatchaga qo'shishi va buyurtma berishi uchun yaratilgan ko'p modulli savdo boti.",
+                features: ["Majburiy kanal obunasi va promokodlar tizimi", "Ombor qoldig'ini real vaqtda kamaytirish", "Admin panel va to'lov cheklarini tasdiqlash"]
+            },
+            {
+                badge: "1C 8.3 & Didox • Murakkab Avtomatika",
+                title: "1C 8.3 & Didox Chuqur Sverka Tizimi",
+                desc: "Ko'p yillik elektron hisob-fakturalar va 1C akt-sverkalarini INN, shartnoma va sana kesimida avtomatik solishtiruvchi tizim.",
+                features: ["Qolib ketgan yoki dublikat EHF hujjatlarni bir soniyada topish", "Kontragentlar kesimida farqlar protokolini Excelda yaratish", "2021–2026 yillar arxivini to'liq qayta ishlash"]
+            },
+            {
+                badge: "Soliq Hisobotlari • My.soliq.uz",
+                title: "QQS, Foyda & Aylanma Soliq Hisobotlari",
+                desc: "Korxona va YaTTlarning oylik hamda choraklik soliq hisobotlarini shakllantirish, soliq organlari bazasi bilan solishtirish va kameral nazorat tahlili.",
+                features: ["QQS (NDS), foyda solig'i va aylanma soliq hisob-kitoblari", "My.soliq.uz shaxsiy hisobvaraqlar qoldig'ini tekshirish", "Kameral tekshiruv xatoliklarini tezkor bartaraf etish"]
+            },
+            {
+                badge: "Python & Docker • API Bot",
+                title: "Tez Media Yuklovchi Bot",
+                desc: "YouTube, Instagram, SoundCloud va Shazam integratsiyasiga ega, Docker konteynerda 24/7 barqaror ishlovchi media qidiruv va yuklash boti.",
+                features: ["Ijtimoiy tarmoqlardan yuqori sifatda video/audio yuklash", "Shazam orqali ovozdan musiqa nomini aniqlash", "Docker konteynerda uzluksiz ishlash"]
+            },
+            {
+                badge: "1C 8.3 & FinTech • Avtomatika",
+                title: "Bank Ko'chirmalari & Provodka Generator",
+                desc: "Turli tijorat banklari ko'chirmalarini tozalab, kontragent INNsi va to'lov maqsadi bo'yicha 1C schyotlariga avtomatik taqsimlovchi dastur.",
+                features: ["5110, 6010, 4010 schyotlariga avtomatik bog'lash", "Shartnoma raqamini matndan avtomatik ajratib olish", "Yuzlab bank operatsiyalarini bir necha soniyada tayyorlash"]
+            },
+            {
+                badge: "Web Development • Frontend",
+                title: "Shaxsiy & Korporativ Web-Saytlar",
+                desc: "Telegram botlar bilan integratsiya qilingan tezkor landing sahifalar, shaxsiy brend portfoliolari va mobil qurilmalarga moslashuvchan web-saytlar.",
+                features: ["Telefon va kompyuter ekranlariga 100% moslashuvchan dizayn", "GitHub Pages va shaxsiy domenlarga ulash (HTTPS)", "Interaktiv loyihalar vitrinasi va tezkor aloqa"]
+            },
+            {
+                badge: "Soliq & Ish Haqi • My.soliq.uz",
+                title: "Ish Haqi, JSHDS & Ijtimoiy Soliq Reestri",
+                desc: "Xodimlar ish haqi tabeli, daromad solig'i (JSHDS), INPS va ijtimoiy soliq hisobotlarini 1C bazasi bilan sinxron holatda tayyorlash.",
+                features: ["Oylik ish haqi va soliq ushlanmalarini aniq hisoblash", "My.soliq.uz reestrlarini xatosiz shakllantirish", "1C va soliq hisobotlari o'rtasidagi balans nazorati"]
+            },
+            {
+                badge: "1C Ombor & Barcode • Avtomatika",
+                title: "Nomenklatura & EAN-13 Generator",
+                desc: "1C ombor bazasi va marketpleyslar uchun avtomatik EAN-13 shtrix-kodlar yaratish, partiyaviy qoldiq va tannarx nazorati tizimi.",
+                features: ["Minglab tovarlar uchun takrorlanmas EAN-13 kodlar yaratish", "1C bazasidagi dublikat nomenklaturalarni tozalash", "Ombor qoldig'i va tannarx hisobini avtomatlashtirish"]
+            },
+            {
+                badge: "Python & 1C • CRM Bot",
+                title: "Debitor Qarzdorlik & Sverka Boti",
+                desc: "1C bazasidagi qarzdor mijozlarga oylik akt-sverka va to'lov eslatmalarini Telegram orqali avtomatik yuboruvchi biznes bot.",
+                features: ["1C hisobotidan qarzdor mijozlarni avtomatik saralash", "Har bir mijozga shaxsiy hisob-kitob xabarnomasini yuborish", "Rahbariyatga kunlik tushum va qoldiqlar xulosasi"]
+            }
+        ];
+
+        function openModal(index) {
+            const p = projectsData[index];
+            document.getElementById('modalBadge').textContent = p.badge;
+            document.getElementById('modalTitle').textContent = p.title;
+            document.getElementById('modalDesc').textContent = p.desc;
+            document.getElementById('modalFeatures').innerHTML = p.features.map(f => `<li>${f}</li>`).join('');
+            const modal = document.getElementById('projectModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('projectModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function closeModalOnBackdrop(e) {
+            if (e.target.id === 'projectModal') closeModal();
+        }
+    </script>
+</body>
+</html>
